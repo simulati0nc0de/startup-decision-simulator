@@ -1,0 +1,367 @@
+
+================================================================================
+ MONTE CARLO SIMULATION EXAMPLES
+================================================================================
+
+This demonstrates 3 types of high-stakes startup decisions:
+
+1. HIRING: Should we hire 2 SDRs now or wait 6 months?
+2. PRICING: Should we raise prices 27% and risk churn?
+3. BURN RATE: Should we hire 2 engineers and increase burn $20k/month?
+
+Running 50,000 simulations for each scenario...
+(This will take ~5-8 minutes total)
+
+
+================================================================================
+ EXAMPLE 1: SDR HIRING DECISION
+================================================================================
+
+Company: B2B SaaS at $25k MRR, deciding whether to hire 2 SDRs
+Decision: Hire now (month 1) vs Wait (month 7)
+Investment: $12k/month for 2 SDRs, 3-month ramp to productivity
+
+Loading scenarios...
+Running 'Hire Now' scenario...
+  Progress: 10,000 / 50,000 simulations
+  Progress: 20,000 / 50,000 simulations
+  Progress: 30,000 / 50,000 simulations
+  Progress: 40,000 / 50,000 simulations
+  Progress: 50,000 / 50,000 simulations
+
+======================================================================
+B2B SAAS SIMULATION: Hire SDRs Now
+======================================================================
+
+Simulations run: 50,000
+Survived: 50,000 (100.0%)
+Failed: 0 (0.0%)
+
+Final Cash Distribution:
+  P10:    $2,660,603
+  Median: $3,023,639
+  P90:    $3,399,800
+
+Final MRR Distribution:
+  P10:    $291,675/month
+  Median: $325,555/month
+  P90:    $360,574/month
+
+MRR Growth Trajectory:
+  Month 6:  $144,475/month (median)
+  Month 12: $244,607/month (median)
+  Month 18: $325,555/month (median)
+
+======================================================================
+SALES CAPACITY ANALYSIS (Why Hiring Timing Matters)
+======================================================================
+
+Deals Over Simulation:
+  Average deals closed: 207
+  Average deals lost to capacity: 2
+  Capacity constraint rate: 0.5%
+
+  ✅ Capacity is adequate (0.5% constrained)
+
+======================================================================
+
+Running 'Wait 6 Months' scenario...
+  Progress: 10,000 / 50,000 simulations
+  Progress: 20,000 / 50,000 simulations
+  Progress: 30,000 / 50,000 simulations
+  Progress: 40,000 / 50,000 simulations
+  Progress: 50,000 / 50,000 simulations
+
+======================================================================
+B2B SAAS SIMULATION: Wait 6 Months
+======================================================================
+
+Simulations run: 50,000
+Survived: 50,000 (100.0%)
+Failed: 0 (0.0%)
+
+Final Cash Distribution:
+  P10:    $1,916,324
+  Median: $2,147,292
+  P90:    $2,383,772
+
+Final MRR Distribution:
+  P10:    $247,301/month
+  Median: $277,336/month
+  P90:    $308,536/month
+
+MRR Growth Trajectory:
+  Month 6:  $75,118/month (median)
+  Month 12: $184,950/month (median)
+  Month 18: $277,336/month (median)
+
+======================================================================
+SALES CAPACITY ANALYSIS (Why Hiring Timing Matters)
+======================================================================
+
+Deals Over Simulation:
+  Average deals closed: 167
+  Average deals lost to capacity: 42
+  Capacity constraint rate: 20.0%
+
+  ⚠️  Moderate capacity constraints (20.0%)
+     Consider hiring soon if lead flow continues.
+
+======================================================================
+
+
+======================================================================
+SCENARIO COMPARISON: Hire Now vs Wait 6 Months
+======================================================================
+
+Metric                                       Hire Now Wait 6 Months
+----------------------------------------------------------------------
+Survival Probability                          100.0%      100.0%
+Final MRR (median)                       $   325,555 $   277,336
+Final Cash (median)                      $ 3,023,639 $ 2,147,292
+Deals Closed                                     207         167
+Deals Lost to Capacity                             2          42
+Capacity Constraint Rate                        0.5%       20.0%
+
+======================================================================
+RECOMMENDATION
+======================================================================
+
+✅ RECOMMENDATION: Hire Now
+
+   Higher survival (100.0% vs 100.0%)
+   Better MRR growth ($325,555 vs $277,336)
+   Less capacity constrained (0.5% vs 20.0%)
+
+======================================================================
+
+
+================================================================================
+ EXAMPLE 2: PRICING CHANGE DECISION
+================================================================================
+
+Company: TaskFlow (project management SaaS) at $35k MRR, 714 customers
+Decision: Raise price from $49/month to $62/month (+27%)
+Risk: Higher churn + fewer signups vs. more revenue per customer
+
+Loading scenarios...
+Running 'Keep Current Price' scenario...
+  Progress: 10,000 / 50,000 simulations
+  Progress: 20,000 / 50,000 simulations
+  Progress: 30,000 / 50,000 simulations
+  Progress: 40,000 / 50,000 simulations
+  Progress: 50,000 / 50,000 simulations
+
+======================================================================
+PRICING CHANGE SIMULATION: Keep Price ($49/month)
+======================================================================
+
+Simulations run: 50,000
+Survived: 50,000 (100.0%)
+Failed: 0 (0.0%)
+
+Final MRR Distribution:
+  P10:    $36,310/month
+  Median: $37,487/month
+  P90:    $38,705/month
+
+Final Cash Distribution:
+  P10:    $241,865
+  Median: $259,247
+  P90:    $276,742
+
+Final Customer Count:
+  Median: 765 customers
+
+Total Revenue Over Simulation:
+  Median: $656,326
+
+======================================================================
+
+Running 'Raise Price 27%' scenario...
+  Progress: 10,000 / 50,000 simulations
+  Progress: 20,000 / 50,000 simulations
+  Progress: 30,000 / 50,000 simulations
+  Progress: 40,000 / 50,000 simulations
+  Progress: 50,000 / 50,000 simulations
+
+======================================================================
+PRICING CHANGE SIMULATION: Raise Price to $62/month
+======================================================================
+
+Simulations run: 50,000
+Survived: 50,000 (100.0%)
+Failed: 0 (0.0%)
+
+Final MRR Distribution:
+  P10:    $29,092/month
+  Median: $30,334/month
+  P90:    $31,633/month
+
+Final Cash Distribution:
+  P10:    $227,687
+  Median: $246,853
+  P90:    $266,258
+
+Final Customer Count:
+  Median: 489 customers
+
+Total Revenue Over Simulation:
+  Median: $643,843
+
+Price Change Impact:
+  Price before: $49.00/month
+  Price after: $62.00/month
+  Customer retention (3 months after): 91.4%
+
+  ⚠️  Moderate churn: Lost 8.6% of customers
+
+======================================================================
+
+
+======================================================================
+PRICING SCENARIO COMPARISON: Raise to $62 vs Keep at $49
+======================================================================
+
+Metric                                      Raise to $62     Keep at $49
+----------------------------------------------------------------------
+Survival Probability                             100.0%         100.0%
+Final MRR (median)                       $       30,334 $       37,487
+Final Cash (median)                      $      246,853 $      259,247
+Final Customers (median)                            489            765
+Total Revenue (median)                   $      643,843 $      656,326
+
+======================================================================
+RECOMMENDATION
+======================================================================
+
+⚖️  RESULT: Both scenarios are roughly equivalent
+
+   Revenue difference is only 1.9%
+
+======================================================================
+
+
+================================================================================
+ EXAMPLE 3: BURN RATE INCREASE DECISION
+================================================================================
+
+Company: DataSync (data integration SaaS) at $22k MRR, $280k cash
+Decision: Hire 2 engineers (+$20k/month burn) to build faster
+Trade-off: Burn cash faster vs. potentially grow faster
+
+Loading scenarios...
+Running 'Don't Hire' scenario...
+  Progress: 10,000 / 50,000 simulations
+  Progress: 20,000 / 50,000 simulations
+  Progress: 30,000 / 50,000 simulations
+  Progress: 40,000 / 50,000 simulations
+  Progress: 50,000 / 50,000 simulations
+
+======================================================================
+BURN RATE SIMULATION: Baseline (No Hiring)
+======================================================================
+
+Simulations run: 50,000
+Survived: 50,000 (100.0%)
+Failed: 0 (0.0%)
+
+  ✅ LOW RISK: 100.0% survival rate
+
+Final MRR Distribution:
+  P10:    $34,936/month
+  Median: $37,391/month
+  P90:    $40,024/month
+
+Final Cash Distribution:
+  P10:    $237,569
+  Median: $261,230
+  P90:    $285,882
+
+MRR Growth Trajectory:
+  Month 6:  $26,260/month (median)
+  Month 12: $31,335/month (median)
+
+Path to Profitability:
+  100.0% of scenarios reached profitability
+  Median time to profitability: 11 months
+
+======================================================================
+
+Running 'Hire 2 Engineers' scenario...
+  Progress: 10,000 / 50,000 simulations
+  Progress: 20,000 / 50,000 simulations
+  Progress: 30,000 / 50,000 simulations
+  Progress: 40,000 / 50,000 simulations
+  Progress: 50,000 / 50,000 simulations
+
+======================================================================
+BURN RATE SIMULATION: Hire Engineers (+$20k burn)
+======================================================================
+
+Simulations run: 50,000
+Survived: 50,000 (100.0%)
+Failed: 0 (0.0%)
+
+  ✅ LOW RISK: 100.0% survival rate
+
+Final MRR Distribution:
+  P10:    $76,381/month
+  Median: $83,601/month
+  P90:    $91,526/month
+
+Final Cash Distribution:
+  P10:    $186,959
+  Median: $238,512
+  P90:    $293,067
+
+MRR Growth Trajectory:
+  Month 6:  $33,274/month (median)
+  Month 12: $52,743/month (median)
+
+Path to Profitability:
+  100.0% of scenarios reached profitability
+  Median time to profitability: 12 months
+
+======================================================================
+
+
+======================================================================
+BURN RATE COMPARISON: Hire Engineers vs Don't Hire
+======================================================================
+
+Metric                                    Hire Engineers      Don't Hire
+----------------------------------------------------------------------
+Survival Probability                             100.0%         100.0%
+Final MRR (median)                       $       83,601 $       37,391
+Final Cash (median)                      $      238,512 $      261,230
+Time to Profitability                                12mo             11mo
+
+======================================================================
+RECOMMENDATION
+======================================================================
+
+✅ RECOMMENDATION: Hire Engineers
+
+   123.6% higher MRR
+   Similar survival risk (100.0% vs 100.0%)
+
+======================================================================
+
+
+================================================================================
+ EXAMPLES COMPLETE
+================================================================================
+
+Total runtime: 37.5 seconds
+Total simulations run: 300,000 (50k × 6 scenarios)
+
+These examples demonstrate:
+  • Clear recommendations based on 50,000 scenarios per decision
+  • Probability distributions (P10, median, P90)
+  • Hidden costs/risks (capacity constraints, churn impact, survival risk)
+  • Actionable insights founders can act on immediately
+
+Ready to run your own simulation? See INTAKE_FORM.md
+================================================================================
+

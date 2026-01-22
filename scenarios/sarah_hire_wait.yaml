@@ -1,0 +1,50 @@
+# Sarah's Decision: WAIT to hire engineer (month 4)
+# Company: InboxFlow (email automation for sales teams)
+
+name: "InboxFlow - Wait Until Month 4"
+
+time_horizon_months: 18
+n_simulations: 50000
+random_seed: 42
+
+initial_cash: 180000
+initial_mrr: 48000
+initial_customers: 85
+
+# SAME STATE as hire_now scenario
+churn_rate:
+  type: "uniform"
+  low: 0.03
+  high: 0.06
+
+deal_size:
+  type: "uniform"
+  low: 500
+  high: 700
+
+inbound_leads:
+  type: "uniform"
+  low: 8
+  high: 12
+
+base_burn:
+  type: "uniform"
+  low: 33000
+  high: 37000
+
+founder_capacity:
+  type: "uniform"
+  low: 6
+  high: 9
+
+# HIRING DECISION
+# Wait until month 4 to hire
+hire_month: 4
+num_sdrs_to_hire: 1
+
+sdr_salary_monthly: 12000
+sdr_capacity_full: 3
+
+# This scenario: Sarah waits 3 extra months before hiring
+# Benefit: More cash runway before the burn increases
+# Cost: 3 months of lost productivity from engineer

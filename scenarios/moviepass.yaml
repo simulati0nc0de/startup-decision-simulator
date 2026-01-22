@@ -1,0 +1,125 @@
+# MoviePass Death Spiral Simulation
+# Demonstrates adverse selection: light users churn faster, leaving expensive heavy users
+
+name: "MoviePass Adverse Selection"
+description: "Why MoviePass failed: $9.95/month unlimited plan with differential churn"
+
+time_horizon_months: 18  # Track 18 months to see death spiral unfold
+n_simulations: 100000
+random_seed: 42
+
+# ============================================================
+# INITIAL STATE
+# ============================================================
+
+initial_cash: 5000000      # $5M starting cash (post-funding)
+initial_users: 50000       # Launch with 50k subscribers
+
+# ============================================================
+# USER SEGMENTATION
+# ============================================================
+
+heavy_user_fraction:
+  type: "uniform"
+  low: 0.15
+  high: 0.25              # 15-25% of users are heavy watchers (watch 3+ movies/week)
+
+# ============================================================
+# CHURN RATES (Key to adverse selection!)
+# ============================================================
+
+churn_rate_light:
+  type: "uniform"
+  low: 0.08
+  high: 0.15              # Light users churn 8-15% per month (don't see enough value)
+
+churn_rate_heavy:
+  type: "uniform"
+  low: 0.02
+  high: 0.05              # Heavy users churn 2-5% per month (getting huge value)
+
+# This difference is the DEATH SPIRAL:
+# - Light users (who are profitable at $9.95) leave
+# - Heavy users (who cost $20-40/month in tickets) stay
+# - Average cost per user rises over time
+
+# ============================================================
+# NEW USER ACQUISITION
+# ============================================================
+
+new_users:
+  type: "uniform"
+  low: 2000
+  high: 8000              # Aggressive growth: 2k-8k new users per month
+
+# New users also split into light/heavy (uses heavy_user_fraction distribution)
+
+# ============================================================
+# USAGE PATTERNS
+# ============================================================
+
+movies_per_light:
+  type: "normal"
+  mean: 1.5               # Light users watch ~1.5 movies/month
+  std: 0.5
+  clip_low: 0.5
+  clip_high: 2.5
+
+movies_per_heavy:
+  type: "normal"
+  mean: 8.0               # Heavy users watch ~8 movies/month (2/week)
+  std: 2.0
+  clip_low: 4.0
+  clip_high: 15.0
+
+# ============================================================
+# COSTS
+# ============================================================
+
+ticket_cost:
+  type: "uniform"
+  low: 10.00
+  high: 12.50             # MoviePass pays theaters $10-12.50 per ticket
+
+subscription_price:
+  type: "constant"
+  value: 9.95             # Flat $9.95/month subscription
+
+fixed_costs:
+  type: "uniform"
+  low: 300000
+  high: 500000            # $300-500k/month in overhead (tech, staff, marketing, office)
+
+# ============================================================
+# THE MATH THAT DOESN'T WORK
+# ============================================================
+
+# Light user economics (profitable):
+#   Revenue: $9.95/month
+#   Cost: 1.5 movies × $11 = $16.50/month
+#   Loss: -$6.55/month
+#   BUT these users churn 8-15%/month (don't see enough value)
+
+# Heavy user economics (massive loss):
+#   Revenue: $9.95/month
+#   Cost: 8 movies × $11 = $88/month
+#   Loss: -$78/month
+#   These users churn only 2-5%/month (huge value, they stay)
+
+# Over time: light users leave, heavy users stay
+# Result: Average cost per user increases from ~$30 to ~$70+
+# Even at 100k users, that's losing $6M+/month with no path to profitability
+
+# ============================================================
+# WHAT TO WATCH FOR
+# ============================================================
+
+# Success metrics (all should show failure):
+# 1. Survival probability (should be LOW, <20%)
+# 2. Average movies per user over time (should INCREASE)
+# 3. Heavy user percentage over time (should INCREASE)
+# 4. Cost per user over time (should INCREASE)
+# 5. Cash trajectory (should decline steadily)
+
+# This is STRUCTURAL failure, not operational failure
+# No amount of execution excellence saves a fundamentally broken unit economics model

@@ -1,0 +1,49 @@
+# Basic Subscription Business Simulation
+# Week 1: Foundation - v0.1
+#
+# This scenario models a simple subscription business with:
+# - Starting cash and user base
+# - Monthly revenue (users × ARPU)
+# - Monthly churn (users leaving)
+# - Monthly growth (new users joining)
+# - Monthly burn (fixed costs)
+#
+# The simulation answers: "Does this business survive 24 months?"
+
+name: "Basic Subscription Model v0.1"
+description: "Simplest possible subscription business simulation"
+
+# Simulation parameters
+time_horizon_months: 24      # How many months to simulate
+n_simulations: 100000        # How many scenarios to run
+random_seed: 42              # For reproducibility
+
+# Starting conditions
+initial_state:
+  cash: 500000    # Starting cash: $500,000
+  users: 1000     # Starting users: 1,000
+
+# Monthly dynamics (all support probability distributions)
+monthly:
+  # Average Revenue Per User (ARPU) per month
+  arpu:
+    type: "constant"
+    value: 50     # $50/month per user
+
+  # Churn rate (fraction of users leaving per month)
+  churn_rate:
+    type: "uniform"
+    low: 0.03     # 3% monthly churn (best case)
+    high: 0.07    # 7% monthly churn (worst case)
+
+  # New users acquired per month
+  new_users:
+    type: "uniform"
+    low: 50       # 50 new users/month (slow growth)
+    high: 150     # 150 new users/month (fast growth)
+
+  # Monthly burn rate (fixed costs)
+  burn_rate:
+    type: "uniform"
+    low: 40000    # $40k/month (efficient)
+    high: 60000   # $60k/month (higher costs)

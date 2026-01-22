@@ -1,0 +1,47 @@
+# EXAMPLE: Pricing Decision - Raise Price 25%
+# Fictional company: "TaskFlow" raising from $49 to $62/month
+
+name: "TaskFlow - Raise Price to $62/month (+27%)"
+description: "Raise price from $49 to $62 in month 3"
+
+time_horizon_months: 18
+n_simulations: 50000
+random_seed: 42
+
+# Same starting state
+initial_cash: 350000
+initial_mrr: 35000
+initial_customers: 714
+
+# Price change
+current_price: 49
+new_price: 62        # +$13 = 27% increase
+price_change_month: 3  # Month 3
+
+# Before price change (months 1-2)
+churn_rate:
+  type: "uniform"
+  low: 0.03
+  high: 0.05
+
+new_customers:
+  type: "uniform"
+  low: 25
+  high: 40
+
+# After price change (month 3+)
+# Assumption: Churn increases 2-4pp, signups decrease 20-30%
+churn_rate_new:
+  type: "uniform"
+  low: 0.05          # +2pp minimum
+  high: 0.08         # +3pp worst case
+
+new_customers_new:
+  type: "uniform"
+  low: 18            # -28% signups
+  high: 30           # -25% signups
+
+burn_rate:
+  type: "uniform"
+  low: 38000
+  high: 45000

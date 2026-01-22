@@ -1,0 +1,37 @@
+# Test: No randomness, validate against simple math
+
+name: "Hire Test - No Randomness"
+
+time_horizon_months: 18
+n_simulations: 1  # Just run once!
+random_seed: 42
+
+initial_cash: 400000
+initial_mrr: 25000
+initial_customers: 15
+
+# NO RANDOMNESS - all constants
+churn_rate:
+  type: "constant"
+  value: 0.0  # No churn
+
+deal_size:
+  type: "constant"
+  value: 2000  # Exactly $2k
+
+inbound_leads:
+  type: "constant"
+  value: 6  # Exactly 6 leads
+
+base_burn:
+  type: "constant"
+  value: 40000  # Exactly $40k
+
+sdr_salary_monthly: 0  # No SDRs
+founder_capacity:
+  type: "constant"
+  value: 6  # Can close all 6 leads
+
+sdr_capacity_full: 0
+hire_month: 999  # Don't hire
+num_sdrs_to_hire: 0

@@ -1,0 +1,50 @@
+# TEST: What if we only have $200k cash instead of $400k?
+# This is practice exercise 1
+
+name: "Hire SDRs Now (LOW CASH - $200k)"
+description: "Same as hire_now but with half the cash"
+
+time_horizon_months: 18
+n_simulations: 10000  # Using 10k for faster testing
+random_seed: 42
+
+# CHANGED THIS: $200k instead of $400k
+initial_cash: 200000         # $200k in the bank (vs $400k original)
+initial_mrr: 25000
+initial_customers: 15
+
+churn_rate:
+  type: "uniform"
+  low: 0.02
+  high: 0.05
+
+deal_size:
+  type: "normal"
+  mean: 2000
+  std: 800
+  clip_low: 500
+  clip_high: 5000
+
+inbound_leads:
+  type: "normal"
+  mean: 12
+  std: 4
+  clip_low: 5
+  clip_high: 25
+
+base_burn:
+  type: "uniform"
+  low: 35000
+  high: 45000
+
+sdr_salary_monthly: 6000
+
+founder_capacity:
+  type: "uniform"
+  low: 4
+  high: 7
+
+sdr_capacity_full: 10.0
+
+hire_month: 1       # Still hiring month 1
+num_sdrs_to_hire: 2

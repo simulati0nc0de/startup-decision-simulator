@@ -1,0 +1,95 @@
+# B2B SaaS Hiring Decision: HIRE NOW
+# Should we hire 2 SDRs immediately?
+
+name: "Hire SDRs Now (Month 1)"
+description: "Hire 2 SDRs in month 1 and pay for 3 month ramp before they're productive"
+
+time_horizon_months: 18  # 18 month projection
+n_simulations: 100000
+random_seed: 42
+
+# ============================================================
+# INITIAL STATE
+# ============================================================
+
+initial_cash: 400000         # $400k in the bank
+initial_mrr: 25000           # Starting at $25k MRR ($300k ARR)
+initial_customers: 15        # 15 customers at ~$1,667 MRR each
+
+# ============================================================
+# SALES DYNAMICS
+# ============================================================
+
+churn_rate:
+  type: "uniform"
+  low: 0.02                  # 2% monthly churn (24% annual - typical for early B2B)
+  high: 0.05                 # 5% monthly churn (worst case)
+
+deal_size:                   # Monthly MRR per new customer
+  type: "normal"
+  mean: 2000                 # Average $2k MRR (~$24k ACV)
+  std: 800
+  clip_low: 500
+  clip_high: 5000
+
+inbound_leads:               # Qualified leads per month
+  type: "normal"
+  mean: 12                   # Average 12 qualified leads/month
+  std: 4
+  clip_low: 5
+  clip_high: 25
+
+# ============================================================
+# COSTS
+# ============================================================
+
+base_burn:                   # Monthly burn (NOT including SDRs)
+  type: "uniform"
+  low: 35000                 # Founder salary, AWS, SaaS tools, etc.
+  high: 45000
+
+sdr_salary_monthly: 6000     # $72k/year fully loaded per SDR
+                             # ($5k base + $1k benefits/taxes)
+
+# ============================================================
+# SALES CAPACITY
+# ============================================================
+
+founder_capacity:            # Deals/month founder can close alone
+  type: "uniform"
+  low: 4
+  high: 7                    # Founder juggling product + sales
+
+sdr_capacity_full: 10.0      # Deals/month per SDR at full productivity
+
+# ============================================================
+# HIRING DECISION (KEY PARAMETER)
+# ============================================================
+
+hire_month: 1                # HIRE NOW (month 1)
+num_sdrs_to_hire: 2          # Hire 2 SDRs
+
+# Ramp schedule (hardcoded in simulation):
+# - Month 1 after hire: 30% productivity (3 deals/month each)
+# - Month 2 after hire: 60% productivity (6 deals/month each)
+# - Month 3+ after hire: 100% productivity (10 deals/month each)
+
+# ============================================================
+# ANALYSIS
+# ============================================================
+
+# Key questions:
+# 1. Do we survive the 3-month ramp period?
+#    - Paying $12k/month for 2 SDRs who aren't productive yet
+#    - Burning $47k-57k/month total during ramp
+#    - Need $150k+ cash to survive this period
+#
+# 2. Once ramped, do we capture more deals?
+#    - Founder capacity: 4-7 deals/month
+#    - With 2 SDRs: 4-7 + 20 = 24-27 deals/month
+#    - At 12 leads/month, we're not capacity constrained
+#    - BUT we're ready when lead flow increases
+#
+# 3. What's the MRR growth trajectory?
+#    - More capacity = more deals closed = faster MRR growth
+#    - But only if we have enough leads to fill the capacity

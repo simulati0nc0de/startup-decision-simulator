@@ -1,0 +1,217 @@
+================================================================================
+CONVERGENCE TEST: Does 50k vs 5 million actually matter?
+================================================================================
+
+Testing with: hire_sdrs_now.yaml
+
+Running 1,000 simulations... ✓ 0.24s
+Running 10,000 simulations...   Progress: 10,000 / 10,000 simulations
+✓ 2.54s
+Running 50,000 simulations...   Progress: 10,000 / 50,000 simulations
+  Progress: 20,000 / 50,000 simulations
+  Progress: 30,000 / 50,000 simulations
+  Progress: 40,000 / 50,000 simulations
+  Progress: 50,000 / 50,000 simulations
+✓ 12.73s
+Running 100,000 simulations...   Progress: 10,000 / 100,000 simulations
+  Progress: 20,000 / 100,000 simulations
+  Progress: 30,000 / 100,000 simulations
+  Progress: 40,000 / 100,000 simulations
+  Progress: 50,000 / 100,000 simulations
+  Progress: 60,000 / 100,000 simulations
+  Progress: 70,000 / 100,000 simulations
+  Progress: 80,000 / 100,000 simulations
+  Progress: 90,000 / 100,000 simulations
+  Progress: 100,000 / 100,000 simulations
+✓ 25.52s
+Running 500,000 simulations...   Progress: 10,000 / 500,000 simulations
+  Progress: 20,000 / 500,000 simulations
+  Progress: 30,000 / 500,000 simulations
+  Progress: 40,000 / 500,000 simulations
+  Progress: 50,000 / 500,000 simulations
+  Progress: 60,000 / 500,000 simulations
+  Progress: 70,000 / 500,000 simulations
+  Progress: 80,000 / 500,000 simulations
+  Progress: 90,000 / 500,000 simulations
+  Progress: 100,000 / 500,000 simulations
+  Progress: 110,000 / 500,000 simulations
+  Progress: 120,000 / 500,000 simulations
+  Progress: 130,000 / 500,000 simulations
+  Progress: 140,000 / 500,000 simulations
+  Progress: 150,000 / 500,000 simulations
+  Progress: 160,000 / 500,000 simulations
+  Progress: 170,000 / 500,000 simulations
+  Progress: 180,000 / 500,000 simulations
+  Progress: 190,000 / 500,000 simulations
+  Progress: 200,000 / 500,000 simulations
+  Progress: 210,000 / 500,000 simulations
+  Progress: 220,000 / 500,000 simulations
+  Progress: 230,000 / 500,000 simulations
+  Progress: 240,000 / 500,000 simulations
+  Progress: 250,000 / 500,000 simulations
+  Progress: 260,000 / 500,000 simulations
+  Progress: 270,000 / 500,000 simulations
+  Progress: 280,000 / 500,000 simulations
+  Progress: 290,000 / 500,000 simulations
+  Progress: 300,000 / 500,000 simulations
+  Progress: 310,000 / 500,000 simulations
+  Progress: 320,000 / 500,000 simulations
+  Progress: 330,000 / 500,000 simulations
+  Progress: 340,000 / 500,000 simulations
+  Progress: 350,000 / 500,000 simulations
+  Progress: 360,000 / 500,000 simulations
+  Progress: 370,000 / 500,000 simulations
+  Progress: 380,000 / 500,000 simulations
+  Progress: 390,000 / 500,000 simulations
+  Progress: 400,000 / 500,000 simulations
+  Progress: 410,000 / 500,000 simulations
+  Progress: 420,000 / 500,000 simulations
+  Progress: 430,000 / 500,000 simulations
+  Progress: 440,000 / 500,000 simulations
+  Progress: 450,000 / 500,000 simulations
+  Progress: 460,000 / 500,000 simulations
+  Progress: 470,000 / 500,000 simulations
+  Progress: 480,000 / 500,000 simulations
+  Progress: 490,000 / 500,000 simulations
+  Progress: 500,000 / 500,000 simulations
+✓ 128.87s
+Running 1,000,000 simulations...   Progress: 10,000 / 1,000,000 simulations
+  Progress: 20,000 / 1,000,000 simulations
+  Progress: 30,000 / 1,000,000 simulations
+  Progress: 40,000 / 1,000,000 simulations
+  Progress: 50,000 / 1,000,000 simulations
+  Progress: 60,000 / 1,000,000 simulations
+  Progress: 70,000 / 1,000,000 simulations
+  Progress: 80,000 / 1,000,000 simulations
+  Progress: 90,000 / 1,000,000 simulations
+  Progress: 100,000 / 1,000,000 simulations
+  Progress: 110,000 / 1,000,000 simulations
+  Progress: 120,000 / 1,000,000 simulations
+  Progress: 130,000 / 1,000,000 simulations
+  Progress: 140,000 / 1,000,000 simulations
+  Progress: 150,000 / 1,000,000 simulations
+  Progress: 160,000 / 1,000,000 simulations
+  Progress: 170,000 / 1,000,000 simulations
+  Progress: 180,000 / 1,000,000 simulations
+  Progress: 190,000 / 1,000,000 simulations
+  Progress: 200,000 / 1,000,000 simulations
+  Progress: 210,000 / 1,000,000 simulations
+  Progress: 220,000 / 1,000,000 simulations
+  Progress: 230,000 / 1,000,000 simulations
+  Progress: 240,000 / 1,000,000 simulations
+  Progress: 250,000 / 1,000,000 simulations
+  Progress: 260,000 / 1,000,000 simulations
+  Progress: 270,000 / 1,000,000 simulations
+  Progress: 280,000 / 1,000,000 simulations
+  Progress: 290,000 / 1,000,000 simulations
+  Progress: 300,000 / 1,000,000 simulations
+  Progress: 310,000 / 1,000,000 simulations
+  Progress: 320,000 / 1,000,000 simulations
+  Progress: 330,000 / 1,000,000 simulations
+  Progress: 340,000 / 1,000,000 simulations
+  Progress: 350,000 / 1,000,000 simulations
+  Progress: 360,000 / 1,000,000 simulations
+  Progress: 370,000 / 1,000,000 simulations
+  Progress: 380,000 / 1,000,000 simulations
+  Progress: 390,000 / 1,000,000 simulations
+  Progress: 400,000 / 1,000,000 simulations
+  Progress: 410,000 / 1,000,000 simulations
+  Progress: 420,000 / 1,000,000 simulations
+  Progress: 430,000 / 1,000,000 simulations
+  Progress: 440,000 / 1,000,000 simulations
+  Progress: 450,000 / 1,000,000 simulations
+  Progress: 460,000 / 1,000,000 simulations
+  Progress: 470,000 / 1,000,000 simulations
+  Progress: 480,000 / 1,000,000 simulations
+  Progress: 490,000 / 1,000,000 simulations
+  Progress: 500,000 / 1,000,000 simulations
+  Progress: 510,000 / 1,000,000 simulations
+  Progress: 520,000 / 1,000,000 simulations
+  Progress: 530,000 / 1,000,000 simulations
+  Progress: 540,000 / 1,000,000 simulations
+  Progress: 550,000 / 1,000,000 simulations
+  Progress: 560,000 / 1,000,000 simulations
+  Progress: 570,000 / 1,000,000 simulations
+  Progress: 580,000 / 1,000,000 simulations
+  Progress: 590,000 / 1,000,000 simulations
+  Progress: 600,000 / 1,000,000 simulations
+  Progress: 610,000 / 1,000,000 simulations
+  Progress: 620,000 / 1,000,000 simulations
+  Progress: 630,000 / 1,000,000 simulations
+  Progress: 640,000 / 1,000,000 simulations
+  Progress: 650,000 / 1,000,000 simulations
+  Progress: 660,000 / 1,000,000 simulations
+  Progress: 670,000 / 1,000,000 simulations
+  Progress: 680,000 / 1,000,000 simulations
+  Progress: 690,000 / 1,000,000 simulations
+  Progress: 700,000 / 1,000,000 simulations
+  Progress: 710,000 / 1,000,000 simulations
+  Progress: 720,000 / 1,000,000 simulations
+  Progress: 730,000 / 1,000,000 simulations
+  Progress: 740,000 / 1,000,000 simulations
+  Progress: 750,000 / 1,000,000 simulations
+  Progress: 760,000 / 1,000,000 simulations
+  Progress: 770,000 / 1,000,000 simulations
+  Progress: 780,000 / 1,000,000 simulations
+  Progress: 790,000 / 1,000,000 simulations
+  Progress: 800,000 / 1,000,000 simulations
+  Progress: 810,000 / 1,000,000 simulations
+  Progress: 820,000 / 1,000,000 simulations
+  Progress: 830,000 / 1,000,000 simulations
+  Progress: 840,000 / 1,000,000 simulations
+  Progress: 850,000 / 1,000,000 simulations
+  Progress: 860,000 / 1,000,000 simulations
+  Progress: 870,000 / 1,000,000 simulations
+  Progress: 880,000 / 1,000,000 simulations
+  Progress: 890,000 / 1,000,000 simulations
+  Progress: 900,000 / 1,000,000 simulations
+  Progress: 910,000 / 1,000,000 simulations
+  Progress: 920,000 / 1,000,000 simulations
+  Progress: 930,000 / 1,000,000 simulations
+  Progress: 940,000 / 1,000,000 simulations
+  Progress: 950,000 / 1,000,000 simulations
+  Progress: 960,000 / 1,000,000 simulations
+  Progress: 970,000 / 1,000,000 simulations
+  Progress: 980,000 / 1,000,000 simulations
+  Progress: 990,000 / 1,000,000 simulations
+  Progress: 1,000,000 / 1,000,000 simulations
+✓ 255.29s
+
+================================================================================
+RESULTS: How much do the numbers change?
+================================================================================
+
+Simulations     Time       Median MRR      Survival %   P10 MRR         P90 MRR        
+--------------------------------------------------------------------------------
+       1,000     0.24s   $   324,739     100.0%   $   290,659   $   359,666
+      10,000     2.54s   $   325,641     100.0%   $   291,884   $   360,731
+      50,000    12.73s   $   325,555     100.0%   $   291,675   $   360,574
+     100,000    25.52s   $   325,427     100.0%   $   291,420   $   360,511
+     500,000   128.87s   $   325,363     100.0%   $   291,544   $   360,480
+   1,000,000   255.29s   $   325,396     100.0%   $   291,577   $   360,469
+
+================================================================================
+ANALYSIS
+================================================================================
+
+Median MRR at 50k sims:  $325,555
+Median MRR at 1M sims:   $325,396
+Difference:              $159 (0.05%)
+
+✓ CONCLUSION: Results converged by 50k simulations
+  More simulations make the curve smoother but don't change the decision.
+
+================================================================================
+HARDWARE CAPABILITY
+================================================================================
+
+Your M3 Ultra runs: 3,917 simulations/second
+
+Time estimates:
+  10 million sims:  2552.9 seconds
+  100 million sims: 425.5 minutes
+  1 billion sims:   4254.8 minutes
+
+So yes, your hardware CAN run millions or billions.
+But statistically, you don't need to after ~50k.
+

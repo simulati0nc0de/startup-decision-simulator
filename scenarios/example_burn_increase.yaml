@@ -1,0 +1,47 @@
+# EXAMPLE: Burn Rate Decision - Hire 2 Engineers
+# Fictional company: "DataSync" hiring to build faster
+
+name: "DataSync - Hire 2 Engineers (+$20k/month burn)"
+description: "Increase burn to build features customers want faster"
+
+time_horizon_months: 18
+n_simulations: 50000
+random_seed: 42
+
+# Same starting state
+initial_cash: 280000
+initial_mrr: 22000
+initial_customers: 44
+
+# Current burn (before hiring)
+burn_rate:
+  type: "uniform"
+  low: 28000
+  high: 33000
+
+# New burn (after hiring 2 engineers at ~$10k each)
+burn_rate_new:
+  type: "uniform"
+  low: 48000     # +$20k
+  high: 53000
+
+burn_increase_month: 2  # Hire in month 2
+
+# Current growth (before hiring)
+growth_rate:
+  type: "uniform"
+  low: 0.04
+  high: 0.08
+
+# New growth (after hiring)
+# Assumption: Better product → faster growth
+# But there's a 2-3 month lag before it kicks in
+growth_rate_new:
+  type: "uniform"
+  low: 0.08      # +4pp minimum
+  high: 0.14     # +6pp best case (double growth)
+
+churn_rate:
+  type: "uniform"
+  low: 0.02
+  high: 0.04

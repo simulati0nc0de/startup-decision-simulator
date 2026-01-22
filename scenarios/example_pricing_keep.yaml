@@ -1,0 +1,46 @@
+# EXAMPLE: Pricing Decision - Keep Current Price
+# Fictional company: "TaskFlow" (B2B project management SaaS)
+
+name: "TaskFlow - Keep Price at $49/month"
+description: "Baseline: Keep current $49/month pricing"
+
+time_horizon_months: 18
+n_simulations: 50000  # Using 50k for faster demo
+random_seed: 42
+
+# Current state
+initial_cash: 350000
+initial_mrr: 35000     # ~$420k ARR
+initial_customers: 714  # 714 customers × $49 ≈ $35k MRR
+
+# Current price
+current_price: 49
+
+# Keep same price (no change)
+new_price: 49
+price_change_month: 999  # Never change
+
+# Baseline metrics
+churn_rate:
+  type: "uniform"
+  low: 0.03
+  high: 0.05    # 3-5% monthly churn
+
+new_customers:
+  type: "uniform"
+  low: 25
+  high: 40      # 25-40 new customers/month
+
+# Not used (no price change)
+churn_rate_new:
+  type: "constant"
+  value: 0.04
+
+new_customers_new:
+  type: "constant"
+  value: 30
+
+burn_rate:
+  type: "uniform"
+  low: 38000
+  high: 45000   # $38-45k monthly burn

@@ -1,0 +1,45 @@
+# Same scenario but different random seed
+
+name: "Hire SDRs Now (Seed 999)"
+
+time_horizon_months: 18
+n_simulations: 100000
+random_seed: 999  # DIFFERENT SEED
+
+initial_cash: 400000
+initial_mrr: 25000
+initial_customers: 15
+
+churn_rate:
+  type: "uniform"
+  low: 0.02
+  high: 0.05
+
+deal_size:
+  type: "normal"
+  mean: 2000
+  std: 800
+  clip_low: 500
+  clip_high: 5000
+
+inbound_leads:
+  type: "normal"
+  mean: 12
+  std: 4
+  clip_low: 5
+  clip_high: 25
+
+base_burn:
+  type: "uniform"
+  low: 35000
+  high: 45000
+
+sdr_salary_monthly: 6000
+founder_capacity:
+  type: "uniform"
+  low: 4
+  high: 7
+
+sdr_capacity_full: 10.0
+hire_month: 1
+num_sdrs_to_hire: 2

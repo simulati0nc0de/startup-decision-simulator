@@ -1,0 +1,43 @@
+# EXAMPLE: Burn Rate Decision - Don't Increase Burn
+# Fictional company: "DataSync" (B2B data integration SaaS)
+
+name: "DataSync - Baseline (No Hiring)"
+description: "Keep burn at current level, don't hire engineers"
+
+time_horizon_months: 18
+n_simulations: 50000
+random_seed: 42
+
+# Current state
+initial_cash: 280000
+initial_mrr: 22000     # ~$264k ARR
+initial_customers: 44   # $500 avg customer
+
+# Current burn
+burn_rate:
+  type: "uniform"
+  low: 28000
+  high: 33000   # $28-33k monthly
+
+# Don't increase burn
+burn_rate_new:
+  type: "constant"
+  value: 30000
+
+burn_increase_month: 999  # Never increase
+
+# Current growth rate (modest)
+growth_rate:
+  type: "uniform"
+  low: 0.04      # 4% MRR growth/month
+  high: 0.08     # 8% MRR growth/month
+
+# Not used (no burn increase)
+growth_rate_new:
+  type: "constant"
+  value: 0.06
+
+churn_rate:
+  type: "uniform"
+  low: 0.02
+  high: 0.04

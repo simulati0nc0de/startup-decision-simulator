@@ -1,0 +1,16 @@
+*.pyc
+__pycache__/
+.DS_Store
+*.log
+venv/
+.env
+chroma_db/
+*.sqlite3
+backups/
+logs/
+conversation.json
+dolphin_history.json*
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+claude_chat_histories/
+**/tasks/

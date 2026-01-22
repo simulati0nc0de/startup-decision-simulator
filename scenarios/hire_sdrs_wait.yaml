@@ -1,0 +1,92 @@
+# B2B SaaS Hiring Decision: WAIT 6 MONTHS
+# Should we wait until we have more cash/MRR before hiring?
+
+name: "Hire SDRs Later (Month 7)"
+description: "Wait until month 7 to hire SDRs, giving founder time to build MRR first"
+
+time_horizon_months: 18  # 18 month projection
+n_simulations: 100000
+random_seed: 42
+
+# ============================================================
+# INITIAL STATE (SAME AS "HIRE NOW")
+# ============================================================
+
+initial_cash: 400000         # $400k in the bank
+initial_mrr: 25000           # Starting at $25k MRR ($300k ARR)
+initial_customers: 15        # 15 customers at ~$1,667 MRR each
+
+# ============================================================
+# SALES DYNAMICS (SAME AS "HIRE NOW")
+# ============================================================
+
+churn_rate:
+  type: "uniform"
+  low: 0.02
+  high: 0.05
+
+deal_size:
+  type: "normal"
+  mean: 2000
+  std: 800
+  clip_low: 500
+  clip_high: 5000
+
+inbound_leads:
+  type: "normal"
+  mean: 12
+  std: 4
+  clip_low: 5
+  clip_high: 25
+
+# ============================================================
+# COSTS (SAME AS "HIRE NOW")
+# ============================================================
+
+base_burn:
+  type: "uniform"
+  low: 35000
+  high: 45000
+
+sdr_salary_monthly: 6000
+
+# ============================================================
+# SALES CAPACITY (SAME AS "HIRE NOW")
+# ============================================================
+
+founder_capacity:
+  type: "uniform"
+  low: 4
+  high: 7
+
+sdr_capacity_full: 10.0
+
+# ============================================================
+# HIRING DECISION (KEY DIFFERENCE!)
+# ============================================================
+
+hire_month: 7                # WAIT until month 7
+num_sdrs_to_hire: 2          # Still hiring 2 SDRs, just later
+
+# ============================================================
+# TRADE-OFFS
+# ============================================================
+
+# PROS of waiting:
+# 1. Preserve cash during early uncertain months
+# 2. Give founder time to validate product-market fit
+# 3. Build MRR baseline before adding fixed costs
+# 4. Less pressure - fewer mouths to feed
+#
+# CONS of waiting:
+# 1. Lose deals in months 1-6 due to capacity constraints
+# 2. SDRs not productive until month 10 (due to 3 month ramp)
+# 3. Slower MRR growth in first half of year
+# 4. Missed opportunity if lead flow is strong
+# 5. Founder burnout from doing all sales alone
+#
+# Which scenario wins?
+# - If cash is tight: Wait is safer
+# - If leads are abundant: Now captures more revenue
+# - If churn is high: Wait avoids adding costs too early
+# - If market is hot: Now builds moat faster
